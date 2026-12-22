@@ -12,7 +12,7 @@ final class Refund
         public readonly string $currency,
         /** pending | awaiting_approval | succeeded | failed | rejected */
         public readonly string $status,
-        /** gateway | manual (a bank transfer the business paid back itself) */
+        /** gateway | void (full refund before settlement) | manual (a bank transfer the business paid back itself) */
         public readonly string $method,
         public readonly ?string $reason,
         public readonly ?string $gatewayRefundId,
