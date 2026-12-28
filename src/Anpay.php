@@ -10,6 +10,7 @@ use Acindyan\Anpay\Http\Response;
 use Acindyan\Anpay\Http\Transport;
 use Acindyan\Anpay\Resources\CheckoutSessions;
 use Acindyan\Anpay\Resources\Gateways;
+use Acindyan\Anpay\Resources\Plugins;
 use Acindyan\Anpay\Resources\Refunds;
 
 /**
@@ -35,6 +36,8 @@ final class Anpay
 
     public readonly Gateways $gateways;
 
+    public readonly Plugins $plugins;
+
     public readonly Refunds $refunds;
 
     private string $baseUrl;
@@ -54,6 +57,7 @@ final class Anpay
         $this->transport = $options['transport'] ?? new CurlTransport;
         $this->checkoutSessions = new CheckoutSessions($this);
         $this->gateways = new Gateways($this);
+        $this->plugins = new Plugins($this);
         $this->refunds = new Refunds($this);
     }
 

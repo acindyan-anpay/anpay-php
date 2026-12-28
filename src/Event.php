@@ -5,7 +5,7 @@ namespace Acindyan\Anpay;
 /**
  * A verified webhook event. Types: checkout.paid, checkout.failed, checkout.cancelled,
  * checkout.expired, checkout.offline_pending, checkout.offline_rejected, checkout.refunded,
- * dispute.opened, limit.alert. The same event can arrive more than once: use $id to ignore repeats.
+ * dispute.opened, limit.alert, credit.blocked. The same event can arrive more than once: use $id to ignore repeats.
  */
 final class Event
 {
