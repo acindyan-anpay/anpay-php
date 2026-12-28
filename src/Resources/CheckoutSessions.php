@@ -15,7 +15,8 @@ final class CheckoutSessions
      * Required: amount (integer minor units: 150000 = LKR 1,500.00), currency (LKR|USD),
      * description (what is being paid for, shown to the customer and the gateway), return_url (allowlisted).
      * Optional: cancel_url, customer_ref (your order id), customer {first_name, last_name, email, phone,
-     * address, city, country}, metadata (string values), preferred_gateway, expires_in_minutes.
+     * address, city, country}, metadata (string values), preferred_gateway, expires_in_minutes,
+     * line_items [{name, quantity, unit_amount}] that add up to amount (build them with LineItems::fit()).
      *
      * Pass your own $idempotencyKey (for example "order-1001") so a retried request never creates a second checkout.
      */

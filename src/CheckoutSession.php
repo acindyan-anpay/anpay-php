@@ -28,6 +28,8 @@ final class CheckoutSession
         public readonly array $raw,
         /** Minor units refunded so far */
         public readonly int $amountRefunded = 0,
+        /** [{name, quantity, unit_amount, amount}] when the checkout was created with line_items */
+        public readonly ?array $lineItems = null,
     ) {}
 
     public static function fromArray(array $d): self
@@ -38,6 +40,7 @@ final class CheckoutSession
             (array) ($d['metadata'] ?? []), (string) ($d['url'] ?? ''), (bool) ($d['livemode'] ?? false),
             $d['expires_at'] ?? null, $d['paid_at'] ?? null, $d['payment'] ?? null, (array) ($d['attempts'] ?? []), $d,
             (int) ($d['amount_refunded'] ?? 0),
+            isset($d['line_items']) && is_array($d['line_items']) ? $d['line_items'] : null,
         );
     }
 

@@ -40,8 +40,10 @@ final class OrderPayments
      * still fits, so a double click or a page reload never makes a second one.
      *
      * @param  array<string, string|null>  $customer  real details from the order only (first_name, last_name, email, phone, address, city, country)
+     * @param  array<int, array{name: string, quantity?: int, unit_amount: int}>  $lineItems  the order's lines in minor units, shipping, fees and
+     *                                                                                    tax as lines of their own and discounts as negative lines; dropped when they don't add up
      */
-    public function start(string $ref, string $description, string $returnUrl, array $customer = [], array $metadata = [], ?string $cancelUrl = null): CheckoutSession
+    public function start(string $ref, string $description, string $returnUrl, array $customer = [], array $metadata = [], ?string $cancelUrl = null, array $lineItems = []): CheckoutSession
     {
         $order = $this->store->find($ref) ?? throw new InvalidRequestException('That order was not found.', 404, 'order_not_found');
         if ($order['paid']) {
@@ -79,6 +81,9 @@ final class OrderPayments
         }
         if ($c = self::customer($customer)) {
             $body['customer'] = $c;
+        }
+        if ($lines = \Acindyan\Anpay\LineItems::fit($lineItems, (int) $order['amount'])) {
+            $body['line_items'] = $lines;
         }
         $key = substr($this->keyPrefix.'-'.$ref.'-'.$try.'-'.$order['amount'].strtoupper($order['currency']), 0, 120);
         $s = $this->anpay->checkoutSessions->create($body, idempotencyKey: $key);

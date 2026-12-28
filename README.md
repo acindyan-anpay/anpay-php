@@ -20,6 +20,13 @@ $session = $anpay->checkoutSessions->create([
     'return_url' => 'https://shop.example.lk/anpay/return',  // must be on the site's allowlist
     'customer_ref' => '1001',
     'customer' => ['first_name' => 'Asha', 'last_name' => 'Perera', 'email' => 'asha@example.com', 'phone' => '+94771234567'],
+    // Optional: shown on anpay's checkout and receipt (never sent to a gateway). Must add up to amount,
+    // so LineItems::fit() absorbs small rounding or returns null (then leave line_items out).
+    'line_items' => \Acindyan\Anpay\LineItems::fit([
+        ['name' => 'T-shirt', 'quantity' => 2, 'unit_amount' => 60000],
+        ['name' => 'Delivery', 'unit_amount' => 40000],
+        ['name' => 'Discount', 'unit_amount' => -10000],
+    ], 150000),
 ], idempotencyKey: 'order-1001');       // same key = same checkout, even if you retry
 
 header('Location: '.$session->url);
