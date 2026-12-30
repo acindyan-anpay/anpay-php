@@ -13,4 +13,4 @@ First public release.
 - Retries that reuse the Idempotency-Key, typed exceptions, optional request signing, `Money` helper.
 - No dependencies beyond ext-curl and ext-json.
 
-[0.1.0]: https://github.com/acindyan/anpay-php/releases/tag/v0.1.0
+[0.1.0]: https://github.com/acindyan-anpay/php/releases/tag/v0.1.0
