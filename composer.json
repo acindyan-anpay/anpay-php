@@ -2,7 +2,22 @@
     "name": "acindyan/anpay-php",
     "description": "PHP SDK for anpay: create checkout sessions, verify webhooks and return results. No framework needed.",
     "type": "library",
-    "license": "proprietary",
+    "license": "MIT",
+    "keywords": [
+        "anpay",
+        "payments",
+        "checkout",
+        "payhere",
+        "onepay",
+        "sri lanka",
+        "webhooks"
+    ],
+    "homepage": "https://github.com/acindyan/anpay-php",
+    "support": {
+        "issues": "https://github.com/acindyan/anpay-php/issues",
+        "source": "https://github.com/acindyan/anpay-php",
+        "security": "https://github.com/acindyan/anpay-php/security"
+    },
     "require": {
         "php": "^8.1",
         "ext-json": "*",
