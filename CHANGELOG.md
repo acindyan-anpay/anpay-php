@@ -2,6 +2,11 @@
 
 All notable changes to this package are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+- `$anpay->domains->verification()` and `->check()`: the domain-proof code and the site's domains.
+- `Integration\DomainProof`: for plugins, gets the code, writes and serves `/.well-known/anpay-verify.txt`, and asks anpay to check.
+
 ## [0.1.0] - 2026-12-30
 
 First public release.
