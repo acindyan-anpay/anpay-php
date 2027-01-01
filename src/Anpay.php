@@ -31,7 +31,7 @@ use Acindyan\Anpay\Resources\Refunds;
  */
 final class Anpay
 {
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.1.1';
 
     public readonly CheckoutSessions $checkoutSessions;
 
